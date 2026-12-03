@@ -571,159 +571,6 @@ namespace Xero.NetStandard.OAuth2.Model.Accounting
         [DataMember(Name="OrganisationEntityType", EmitDefaultValue=false)]
         public OrganisationEntityTypeEnum OrganisationEntityType { get; set; }
         /// <summary>
-        /// Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM)
-        /// </summary>
-        /// <value>Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM)</value>
-        [JsonConverter(typeof(Client.CustomStringEnumConverter))]
-        public enum ClassEnum
-        {
-            /// <summary>
-            /// Enum DEMO for value: DEMO
-            /// </summary>
-            [EnumMember(Value = "DEMO")]
-            DEMO = 1,
-
-            /// <summary>
-            /// Enum TRIAL for value: TRIAL
-            /// </summary>
-            [EnumMember(Value = "TRIAL")]
-            TRIAL = 2,
-
-            /// <summary>
-            /// Enum STARTER for value: STARTER
-            /// </summary>
-            [EnumMember(Value = "STARTER")]
-            STARTER = 3,
-
-            /// <summary>
-            /// Enum STANDARD for value: STANDARD
-            /// </summary>
-            [EnumMember(Value = "STANDARD")]
-            STANDARD = 4,
-
-            /// <summary>
-            /// Enum PREMIUM for value: PREMIUM
-            /// </summary>
-            [EnumMember(Value = "PREMIUM")]
-            PREMIUM = 5,
-
-            /// <summary>
-            /// Enum PREMIUM20 for value: PREMIUM_20
-            /// </summary>
-            [EnumMember(Value = "PREMIUM_20")]
-            PREMIUM20 = 6,
-
-            /// <summary>
-            /// Enum PREMIUM50 for value: PREMIUM_50
-            /// </summary>
-            [EnumMember(Value = "PREMIUM_50")]
-            PREMIUM50 = 7,
-
-            /// <summary>
-            /// Enum PREMIUM100 for value: PREMIUM_100
-            /// </summary>
-            [EnumMember(Value = "PREMIUM_100")]
-            PREMIUM100 = 8,
-
-            /// <summary>
-            /// Enum LEDGER for value: LEDGER
-            /// </summary>
-            [EnumMember(Value = "LEDGER")]
-            LEDGER = 9,
-
-            /// <summary>
-            /// Enum GSTCASHBOOK for value: GST_CASHBOOK
-            /// </summary>
-            [EnumMember(Value = "GST_CASHBOOK")]
-            GSTCASHBOOK = 10,
-
-            /// <summary>
-            /// Enum NONGSTCASHBOOK for value: NON_GST_CASHBOOK
-            /// </summary>
-            [EnumMember(Value = "NON_GST_CASHBOOK")]
-            NONGSTCASHBOOK = 11,
-
-            /// <summary>
-            /// Enum ULTIMATE for value: ULTIMATE
-            /// </summary>
-            [EnumMember(Value = "ULTIMATE")]
-            ULTIMATE = 12,
-
-            /// <summary>
-            /// Enum LITE for value: LITE
-            /// </summary>
-            [EnumMember(Value = "LITE")]
-            LITE = 13,
-
-            /// <summary>
-            /// Enum ULTIMATE10 for value: ULTIMATE_10
-            /// </summary>
-            [EnumMember(Value = "ULTIMATE_10")]
-            ULTIMATE10 = 14,
-
-            /// <summary>
-            /// Enum ULTIMATE20 for value: ULTIMATE_20
-            /// </summary>
-            [EnumMember(Value = "ULTIMATE_20")]
-            ULTIMATE20 = 15,
-
-            /// <summary>
-            /// Enum ULTIMATE50 for value: ULTIMATE_50
-            /// </summary>
-            [EnumMember(Value = "ULTIMATE_50")]
-            ULTIMATE50 = 16,
-
-            /// <summary>
-            /// Enum ULTIMATE100 for value: ULTIMATE_100
-            /// </summary>
-            [EnumMember(Value = "ULTIMATE_100")]
-            ULTIMATE100 = 17,
-
-            /// <summary>
-            /// Enum IGNITE for value: IGNITE
-            /// </summary>
-            [EnumMember(Value = "IGNITE")]
-            IGNITE = 18,
-
-            /// <summary>
-            /// Enum GROW for value: GROW
-            /// </summary>
-            [EnumMember(Value = "GROW")]
-            GROW = 19,
-
-            /// <summary>
-            /// Enum COMPREHENSIVE for value: COMPREHENSIVE
-            /// </summary>
-            [EnumMember(Value = "COMPREHENSIVE")]
-            COMPREHENSIVE = 20,
-
-            /// <summary>
-            /// Enum SIMPLE for value: SIMPLE
-            /// </summary>
-            [EnumMember(Value = "SIMPLE")]
-            SIMPLE = 21,
-
-            /// <summary>
-            /// Enum BASICLITE for value: BASICLITE
-            /// </summary>
-            [EnumMember(Value = "BASICLITE")]
-            BASICLITE = 22,
-
-            /// <summary>
-            /// Enum ULTRA for value: ULTRA
-            /// </summary>
-            [EnumMember(Value = "ULTRA")]
-            ULTRA = 23
-
-        }
-
-        /// <summary>
-        /// Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM)
-        /// </summary>
-        /// <value>Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM)</value>
-        [DataMember(Name="Class", EmitDefaultValue=false)]
-        public ClassEnum Class { get; set; }
-        /// <summary>
         /// BUSINESS or PARTNER. Partner edition organisations are sold exclusively through accounting partners and have restricted functionality (e.g. no access to invoicing)
         /// </summary>
         /// <value>BUSINESS or PARTNER. Partner edition organisations are sold exclusively through accounting partners and have restricted functionality (e.g. no access to invoicing)</value>
@@ -876,6 +723,13 @@ namespace Xero.NetStandard.OAuth2.Model.Accounting
         /// <value>A unique identifier for the organisation. Potential uses.</value>
         [DataMember(Name="ShortCode", EmitDefaultValue=false)]
         public string ShortCode { get; set; }
+
+        /// <summary>
+        /// Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM). This set may grow over time; treat unrecognised values as valid.
+        /// </summary>
+        /// <value>Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM). This set may grow over time; treat unrecognised values as valid.</value>
+        [DataMember(Name="Class", EmitDefaultValue=false)]
+        public string Class { get; set; }
 
         /// <summary>
         /// Description of business type as defined in Organisation settings
@@ -1110,7 +964,8 @@ namespace Xero.NetStandard.OAuth2.Model.Accounting
                 ) && 
                 (
                     this.Class == input.Class ||
-                    this.Class.Equals(input.Class)
+                    (this.Class != null &&
+                    this.Class.Equals(input.Class))
                 ) && 
                 (
                     this.Edition == input.Edition ||
@@ -1199,7 +1054,8 @@ namespace Xero.NetStandard.OAuth2.Model.Accounting
                 hashCode = hashCode * 59 + this.OrganisationEntityType.GetHashCode();
                 if (this.ShortCode != null)
                     hashCode = hashCode * 59 + this.ShortCode.GetHashCode();
-                hashCode = hashCode * 59 + this.Class.GetHashCode();
+                if (this.Class != null)
+                    hashCode = hashCode * 59 + this.Class.GetHashCode();
                 hashCode = hashCode * 59 + this.Edition.GetHashCode();
                 if (this.LineOfBusiness != null)
                     hashCode = hashCode * 59 + this.LineOfBusiness.GetHashCode();
