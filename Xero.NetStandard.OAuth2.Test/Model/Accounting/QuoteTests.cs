@@ -17,8 +17,10 @@ using System.IO;
 using System.Collections.Generic;
 using Xero.NetStandard.OAuth2.Api;
 using Xero.NetStandard.OAuth2.Model;
+using Xero.NetStandard.OAuth2.Model.Accounting;
 using Xero.NetStandard.OAuth2.Client;
 using System.Reflection;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 
 namespace Xero.NetStandard.OAuth2.Test.Model.Accounting
@@ -228,10 +230,31 @@ namespace Xero.NetStandard.OAuth2.Test.Model.Accounting
         /// <summary>
         /// Test the property 'LineAmountTypes'
         /// </summary>
-        [Fact]
-        public void LineAmountTypesTest()
+        [Theory]
+        [InlineData("EXCLUSIVE", QuoteLineAmountTypes.EXCLUSIVE)]
+        [InlineData("INCLUSIVE", QuoteLineAmountTypes.INCLUSIVE)]
+        [InlineData("NOTAX", QuoteLineAmountTypes.NOTAX)]
+        [InlineData("NONE", QuoteLineAmountTypes.NONE)]
+        public async Task LineAmountTypes_ValidInputs_Deserialises(string input, QuoteLineAmountTypes expected)
         {
-            // TODO unit test for the property 'LineAmountTypes'
+            await JsonDoc.Assert<Quote, QuoteLineAmountTypes>(
+                input: new JsonDoc.String(nameof(Quote.LineAmountTypes), input),
+                toProperty: (x) => x.LineAmountTypes,
+                shouldBe: expected
+            );
+        }
+
+        /// <summary>
+        /// Test the property 'LineAmountTypes' serialises back to its wire value
+        /// </summary>
+        [Theory]
+        [InlineData(QuoteLineAmountTypes.EXCLUSIVE, "\"EXCLUSIVE\"")]
+        [InlineData(QuoteLineAmountTypes.INCLUSIVE, "\"INCLUSIVE\"")]
+        [InlineData(QuoteLineAmountTypes.NOTAX, "\"NOTAX\"")]
+        [InlineData(QuoteLineAmountTypes.NONE, "\"NONE\"")]
+        public void LineAmountTypes_ValidInputs_Serialises(QuoteLineAmountTypes input, string expected)
+        {
+            Assert.Equal(expected, JsonConvert.SerializeObject(input));
         }
 
     }
