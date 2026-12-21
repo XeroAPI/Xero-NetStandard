@@ -17,8 +17,13 @@ using System.IO;
 using System.Collections.Generic;
 using Xero.NetStandard.OAuth2.Api;
 using Xero.NetStandard.OAuth2.Model;
+using Xero.NetStandard.OAuth2.Model.Accounting;
 using Xero.NetStandard.OAuth2.Client;
+using System.Net;
+using System.Net.Http;
 using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 
 namespace Xero.NetStandard.OAuth2.Test.Model.Accounting
@@ -170,12 +175,32 @@ namespace Xero.NetStandard.OAuth2.Test.Model.Accounting
             // TODO unit test for the property 'AccountsPayableTaxType'
         }
         /// <summary>
-        /// Test the property 'Addresses'
+        /// Test the property 'Addresses' deserialises an address of type DELIVERY,
+        /// as returned by the live API for some existing contacts (issue #666)
         /// </summary>
         [Fact]
-        public void AddressesTest()
+        public async Task Addresses_DeliveryAddressType_Deserialises()
         {
-            // TODO unit test for the property 'Addresses'
+            var response = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(@"{
+                    ""Contacts"": [
+                        {
+                            ""Addresses"": [
+                                { ""AddressType"": ""DELIVERY"" }
+                            ]
+                        }
+                    ]
+                }", Encoding.UTF8, "application/json")
+            };
+
+            response.EnsureSuccessStatusCode();
+
+            var deserializer = new CustomJsonCodec(new Configuration());
+            var actual = await deserializer.Deserialize<Contacts>(response);
+
+            Assert.Single(actual._Contacts);
+            Assert.Equal(Address.AddressTypeEnum.DELIVERY, actual._Contacts[0].Addresses[0].AddressType);
         }
         /// <summary>
         /// Test the property 'Phones'
