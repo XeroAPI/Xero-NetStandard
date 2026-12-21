@@ -49,7 +49,13 @@ namespace Xero.NetStandard.OAuth2.Model.Accounting
         /// Enum NOTAX for value: NOTAX
         /// </summary>
         [EnumMember(Value = "NOTAX")]
-        NOTAX = 3
+        NOTAX = 3,
+
+        /// <summary>
+        /// Enum NONE for value: NONE
+        /// </summary>
+        [EnumMember(Value = "NONE")]
+        NONE = 4
 
     }
 
