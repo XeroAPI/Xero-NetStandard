@@ -17,8 +17,10 @@ using System.IO;
 using System.Collections.Generic;
 using Xero.NetStandard.OAuth2.Api;
 using Xero.NetStandard.OAuth2.Model;
+using Xero.NetStandard.OAuth2.Model.Accounting;
 using Xero.NetStandard.OAuth2.Client;
 using System.Reflection;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 
 namespace Xero.NetStandard.OAuth2.Test.Model.Accounting
@@ -60,10 +62,17 @@ namespace Xero.NetStandard.OAuth2.Test.Model.Accounting
         /// <summary>
         /// Test the property 'AddressType'
         /// </summary>
-        [Fact]
-        public void AddressTypeTest()
+        [Theory]
+        [InlineData("POBOX", Address.AddressTypeEnum.POBOX)]
+        [InlineData("STREET", Address.AddressTypeEnum.STREET)]
+        [InlineData("DELIVERY", Address.AddressTypeEnum.DELIVERY)]
+        public async Task AddressType_ValidInputs_Deserialises(string input, Address.AddressTypeEnum expected)
         {
-            // TODO unit test for the property 'AddressType'
+            await JsonDoc.Assert<Address, Address.AddressTypeEnum>(
+                input: new JsonDoc.String(nameof(Address.AddressType), input),
+                toProperty: (x) => x.AddressType,
+                shouldBe: expected
+            );
         }
         /// <summary>
         /// Test the property 'AddressLine1'

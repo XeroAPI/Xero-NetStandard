@@ -47,7 +47,13 @@ namespace Xero.NetStandard.OAuth2.Model.Accounting
             /// Enum STREET for value: STREET
             /// </summary>
             [EnumMember(Value = "STREET")]
-            STREET = 2
+            STREET = 2,
+
+            /// <summary>
+            /// Enum DELIVERY for value: DELIVERY
+            /// </summary>
+            [EnumMember(Value = "DELIVERY")]
+            DELIVERY = 3
 
         }
 
